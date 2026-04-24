@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Salida de compilación
+/dist
+/tmp
+/out-tsc
+
+# IDEs y editores
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log

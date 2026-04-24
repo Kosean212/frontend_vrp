@@ -1,0 +1,131 @@
+/* ── GLOBAL STYLES ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --clr-bg:       #f1f5f9;
+  --clr-surface:  #ffffff;
+  --clr-border:   #e2e8f0;
+  --clr-text:     #1e293b;
+  --clr-muted:    #64748b;
+  --clr-primary:  #16a34a;
+  --clr-primary-h:#15803d;
+  --clr-accent:   #4ade80;
+  --clr-danger:   #ef4444;
+  --clr-warning:  #f59e0b;
+  --clr-info:     #3b82f6;
+  --radius:       10px;
+  --shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+}
+
+html, body { height: 100%; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: var(--clr-bg); color: var(--clr-text); }
+
+/* ── PAGE SHELL ──────────────────────────────────────────── */
+.page { padding: 28px 32px; max-width: 1400px; }
+.page-header { margin-bottom: 24px; }
+.page-header h1 { font-size: 22px; font-weight: 700; color: var(--clr-text); }
+.page-header p  { font-size: 14px; color: var(--clr-muted); margin-top: 4px; }
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card {
+  background: var(--clr-surface); border-radius: var(--radius);
+  border: 1px solid var(--clr-border); box-shadow: var(--shadow);
+  padding: 20px;
+}
+.card-title {
+  font-size: 14px; font-weight: 600; color: var(--clr-muted);
+  text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-radius: 7px; font-size: 14px;
+  font-weight: 500; cursor: pointer; border: none;
+  transition: all .15s; white-space: nowrap;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary  { background: var(--clr-primary);  color: #fff; }
+.btn-primary:hover:not(:disabled)  { background: var(--clr-primary-h); }
+.btn-danger   { background: var(--clr-danger);   color: #fff; }
+.btn-danger:hover:not(:disabled)   { background: #dc2626; }
+.btn-ghost    { background: transparent; color: var(--clr-muted); border: 1px solid var(--clr-border); }
+.btn-ghost:hover:not(:disabled)    { background: var(--clr-bg); }
+.btn-warning  { background: var(--clr-warning);  color: #fff; }
+.btn-sm       { padding: 5px 10px; font-size: 12px; }
+
+/* ── FORMS ───────────────────────────────────────────────── */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--clr-muted); margin-bottom: 5px;
+}
+.form-control {
+  width: 100%; padding: 8px 12px; font-size: 14px;
+  border: 1px solid var(--clr-border); border-radius: 7px;
+  background: var(--clr-surface); color: var(--clr-text);
+  transition: border-color .15s;
+}
+.form-control:focus { outline: none; border-color: var(--clr-primary); }
+.form-control.ng-invalid.ng-touched { border-color: var(--clr-danger); }
+.form-error { font-size: 12px; color: var(--clr-danger); margin-top: 4px; }
+
+/* ── TABLE ───────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th {
+  text-align: left; padding: 10px 14px;
+  font-size: 12px; font-weight: 600; color: var(--clr-muted);
+  text-transform: uppercase; letter-spacing: .05em;
+  border-bottom: 1px solid var(--clr-border);
+  background: #f8fafc;
+}
+tbody td { padding: 11px 14px; border-bottom: 1px solid #f1f5f9; }
+tbody tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ── BADGE ───────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 9px; border-radius: 99px;
+  font-size: 11px; font-weight: 600;
+}
+.badge-green   { background: #dcfce7; color: #15803d; }
+.badge-yellow  { background: #fef9c3; color: #92400e; }
+.badge-red     { background: #fee2e2; color: #b91c1c; }
+.badge-blue    { background: #dbeafe; color: #1d4ed8; }
+.badge-gray    { background: #f1f5f9; color: #475569; }
+
+/* ── MODAL OVERLAY ───────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal {
+  background: var(--clr-surface); border-radius: 12px;
+  padding: 28px; width: 440px; max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+.modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+/* ── SPINNER ─────────────────────────────────────────────── */
+.spinner {
+  width: 32px; height: 32px; border: 3px solid var(--clr-border);
+  border-top-color: var(--clr-primary); border-radius: 50%;
+  animation: spin .7s linear infinite; margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── EMPTY STATE ─────────────────────────────────────────── */
+.empty { text-align: center; padding: 48px 20px; color: var(--clr-muted); }
+.empty p { font-size: 14px; margin-top: 8px; }
+
+/* ── GRID HELPERS ────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+/* Leaflet fix */
+.leaflet-container { font-family: inherit; }
